@@ -108,7 +108,6 @@ public class AuthModule extends DropwizardAwareModule<OpikConfiguration> {
     public OrganizationResolver organizationResolver(
             @NonNull @Config("authentication") AuthenticationConfig config,
             @NonNull FeatureFlags featureFlags,
-            @NonNull Provider<RequestContext> requestContext,
             @NonNull RetriableHttpClient retriableHttpClient,
             @NonNull RedissonReactiveClient redissonClient) {
 
@@ -124,7 +123,7 @@ public class AuthModule extends DropwizardAwareModule<OpikConfiguration> {
         var cache = new WorkspaceOrganizationCache(redissonClient, config.getOrganizationCacheTTL().toJavaDuration(),
                 config.getOrganizationCacheStaleTTL().toJavaDuration(),
                 config.getOrganizationCacheRetryAfterFailure().toJavaDuration(), Clock.systemUTC());
-        return new RemoteOrganizationResolver(requestContext, client, cache,
+        return new RemoteOrganizationResolver(client, cache,
                 featureFlags.isModelPricesEnabled());
     }
 
